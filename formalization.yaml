@@ -1,0 +1,102 @@
+version: "v0.4"
+project:
+  name: "Two transversal bounds for uniform hypergraphs (Erdős problem 644)"
+  description: >-
+    Let f(k, r) be the least number such that, whenever any r edges of a k-uniform hypergraph are met
+    by two points, some f(k, r) points meet all edges. This project proves in Lean 4 that f(k, 6) = k
+    for every k >= 2, a theorem of Erdős, Fon-Der-Flaass, Kostochka and Tuza, and that
+    f(4m, 7) >= 3m + 1 for every m >= 4, a theorem of Fon-Der-Flaass, Kostochka and Woodall. The open
+    questions of Erdős problem 644 are not settled here.
+  authors: ["Baris Ari"]
+  responsible_maintainers: ["Baris Ari"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05D05", "05D15"]
+sources:
+  - title: "Small transversals in uniform hypergraphs"
+    authors: ["Paul Erdős", "Dmitry Fon-Der-Flaass", "Alexandr Kostochka", "Zsolt Tuza"]
+    type: paper
+    location: "Siberian Adv. Math. 2 (1992), 82-88"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: >-
+      Source of f(k, 6) = k. The paper could not be obtained; its result is quoted in the introduction
+      of the 1999 paper below. The proof here may or may not be theirs. No novelty is claimed.
+  - title: "Transversals in uniform hypergraphs with property (7,2)"
+    authors: ["Dmitry Fon-Der-Flaass", "Alexandr Kostochka", "Douglas Woodall"]
+    type: paper
+    id: "https://kostochk.web.illinois.edu/docs/2000/dm1999FlaWoo.pdf"
+    location: "Discrete Math. 207 (1999), 277-284, Theorem 1"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: >-
+      The paper proves the bound for m >= 10 and remarks that it holds for m >= 4. The hypergraph is
+      theirs. The argument for property (7,2) here is different.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/644.lean"
+    relationship: adapts
+    note: >-
+      The two statements are copied from this file (Apache-2.0), where they have no proof. The two
+      definitions and two short lemmas come from the same repository.
+  - id: "https://github.com/Ovidio1988/Erdos-644-Transversals"
+    relationship: independent
+    note: "Treats the same hypergraph for edges of size 12 only. Not used here."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos644.erdos_644.parts.ii.R1.H1.R2.H3.lean"
+    relationship: independent
+    note: >-
+      An earlier Lean proof that k <= f(k, 6) <= k + 1, which gives f(k, 6) = k for even k. The proof
+      here is independent of it and also covers odd k.
+  - id: "https://github.com/ramuza0113-sketch/erdos-644-transversals-lean4"
+    relationship: independent
+    note: >-
+      Proves f(4m + 1, 7) >= 3m + 2 for a different hypergraph with a similar method, a kernel-checked
+      case tree with weight and Fano parity leaves, and f(k, 7) >= ceil(3k/4). Before the proof here
+      was written, the proving agent read that repository's README and another of its files, but not
+      the file with the case tree. Not used here.
+  - id: "https://github.com/f3rnandomoreno/erdos-644-transversal-bounds"
+    relationship: independent
+    note: >-
+      second-reading/Parity.lean has the parity count for the same family, with the Fano pattern taken
+      as a hypothesis. The proving agent read that file before writing the proof here.
+status:
+  scope: "f(k, 6) = k for all k >= 2, and f(4m, 7) >= 3m + 1 for all m >= 4."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: "Lean, Mathlib, scripted checks, separate proving and reviewing agents"
+  notes: >-
+    Baris Ari directed the project. AI agents chose the targets, wrote the proofs in Solution.lean
+    and this text, and ran the checks. All of them ran on Claude Opus 5.6.
+fidelity:
+  divergences: >-
+    The parameter takes values in the natural numbers with infinity. The condition is imposed on all
+    subfamilies of at most r edges and hypergraphs may be infinite.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Separate barislabs AI agents (Claude Opus 5.6)"]
+  notes: >-
+    Each proof was checked and recompiled by a separate reviewing agent. The proofs were then moved
+    into this package and recompiled. A separate agent compared the package with formal-conjectures
+    and with the reviewed proofs as text, and its corrections to the README and this file were made. It
+    did not recompile or re-check the mathematics. No human mathematical review is claimed.
+alignment:
+  namespace: Erdos644
+  statements:
+    - source: "Erdős, Fon-Der-Flaass, Kostochka, Tuza: f(k, 6) = k"
+      lean: Erdos644.erdos_644.variants.r_eq_six
+      module: Solution
+      status: proved
+    - source: "Fon-Der-Flaass, Kostochka, Woodall, Theorem 1: f(4m, 7) >= 3m + 1"
+      lean: Erdos644.erdos_644.variants.four_m_lower_bound
+      module: Solution
+      status: proved
+      note: "For all m >= 4, the range that the paper only remarks on."
+acknowledgements: >-
+  The authors of both papers for the theorems, the formal-conjectures authors for the definitions and
+  statements, and the Mathlib community.
